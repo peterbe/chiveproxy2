@@ -3,12 +3,15 @@ import { useIntersectionObserver } from "usehooks-ts";
 import styles from "./Listcards.module.css";
 import { PrettyPrintDate } from "./PrettyDate";
 import { PrettyPicture } from "./PrettyPicture";
+import { VisitedCard } from "./VisitedCard";
 import { useCard } from "@/hooks/useCard";
 import { useImagePreloader } from "@/hooks/useImagePreloader";
+import { useVisited } from "@/hooks/useRememberVisited";
 
 import type { Card } from "@/types";
 
 export function Listcards({ cards, preloadCards = 0 }: { cards: Card[]; preloadCards?: number }) {
+  const visited = useVisited();
   return (
     <div className={styles.listCards}>
       {cards.map((card, i) => (
@@ -16,18 +19,19 @@ export function Listcards({ cards, preloadCards = 0 }: { cards: Card[]; preloadC
           key={card.id}
           card={card}
           preload={Boolean(preloadCards && i < preloadCards)}
+          visited={visited[card.uri]}
         />
       ))}
     </div>
   );
 }
 
-function ArticleCard({ card, preload }: { card: Card; preload: boolean }) {
+function ArticleCard({ card, preload, visited }: { card: Card; preload: boolean; visited?: Date }) {
   const { isIntersecting, ref } = useIntersectionObserver({
     threshold: 0.5,
   });
   return (
-    <article ref={ref}>
+    <article ref={ref} className={visited ? styles.visited : undefined}>
       {(preload || isIntersecting) && <PreloadCard uri={card.uri} />}
       <h2>
         <Link to={`/${card.uri}`} viewTransition>
@@ -38,6 +42,7 @@ function ArticleCard({ card, preload }: { card: Card; preload: boolean }) {
           )}
         </Link>
       </h2>
+      {visited && <VisitedCard date={visited} />}
       {<small>({card.count_pictures} pictures)</small>}
 
       <Link to={`/${card.uri}`} viewTransition>
