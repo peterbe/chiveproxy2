@@ -20,14 +20,19 @@ function humanizeSeconds(totalSeconds: number) {
   return "0 seconds";
 }
 
-export function PrettyPrintDate({ date, withDate = true }: { date: string; withDate?: boolean }) {
-  const parsedDate = new Date(date);
-  const ageSeconds = getAgeSeconds(date);
+export function PrettyPrintDate({
+  date,
+  withDate = true,
+}: {
+  date: string | Date;
+  withDate?: boolean;
+}) {
+  const parsedDate = date instanceof Date ? date : new Date(date);
+  const ageSeconds = getAgeSeconds(parsedDate);
   return (
     <>{`${withDate ? `${parsedDate.toLocaleDateString()} - ` : ""}${humanizeSeconds(ageSeconds)} ago`}</>
   );
 }
-function getAgeSeconds(date: string) {
-  const parsedDate = new Date(date);
-  return (Date.now() - parsedDate.getTime()) / 1000;
+function getAgeSeconds(date: Date) {
+  return (Date.now() - date.getTime()) / 1000;
 }

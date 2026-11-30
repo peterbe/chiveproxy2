@@ -13,6 +13,7 @@ import { useSendPageview } from "@/hooks/analytics";
 import { Card404, useCard } from "@/hooks/useCard";
 import { useDocumentTitle } from "@/hooks/useDocumentTitle";
 import { useImagePreloader } from "@/hooks/useImagePreloader";
+import { useRememberVisited } from "@/hooks/useRememberVisited";
 import { useTimedout } from "@/hooks/useTimedout";
 
 import type { CardPicture } from "@/types";
@@ -35,6 +36,8 @@ export function Cardpage() {
     title = data.text;
   }
   useDocumentTitle(title);
+
+  useRememberVisited(uri);
 
   useSendPageview();
 
