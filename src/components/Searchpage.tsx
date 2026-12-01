@@ -6,6 +6,7 @@ import { Loading } from "./Loading";
 import { ReloadAlert } from "./ReloadAlert";
 import { Searchform } from "./Searchform";
 import styles from "./Searchpage.module.css";
+import { useSearchResults } from "@/hooks/analytics";
 import { useDocumentTitle } from "@/hooks/useDocumentTitle";
 import { useSearchCards } from "@/hooks/useSearchCards";
 import { useSearchPictures } from "@/hooks/useSearchPictures";
@@ -26,6 +27,8 @@ export function Searchpage() {
     ((searchOn === "cards" && cardSearch.isPending) ||
       (searchOn === "pictures" && pictureSearch.isPending)) &&
     !isTimedOut;
+
+  useSearchResults({ q: q || null, count: cardSearch.data?.search?.count || null });
 
   return (
     <div>
