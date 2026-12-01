@@ -6,10 +6,19 @@
   }
 }
 
+.modalImageContainer {
+  text-align: center;
+}
+
 .modalHeader {
   display: flex;
   flex-wrap: nowrap;
   justify-content: space-between;
   align-items: center;
   gap: 1rem;
+
+  a[role="button"] {
+    padding: 5px 10px;
+    font-size: 80%;
+  }
 }
