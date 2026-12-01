@@ -53,11 +53,13 @@ export function Cardmodal({ uri, picture }: { uri: string; picture: CardPicture 
           </div>
         </header>
 
-        {picture.mp4src ? (
-          <PrettyVideo src={picture.mp4src} />
-        ) : (
-          <PrettyPicture src={picture.img} alt={picture.caption} />
-        )}
+        <div className={styles.modalImageContainer}>
+          {picture.mp4src ? (
+            <PrettyVideo src={picture.mp4src} />
+          ) : (
+            <PrettyPicture src={picture.img} alt={picture.caption} />
+          )}
+        </div>
 
         {picture.transcript && <Transcript picture={picture} />}
 
