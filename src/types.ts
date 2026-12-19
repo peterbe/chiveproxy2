@@ -40,6 +40,7 @@ export type CardPicture = {
 export type ServerCard = {
   id: number;
   text: string;
+  img?: string; // optional because of late (Dec 2026) addition
   date: string;
   pictures: CardPicture[];
   _cacheInfo?: CacheInfo;

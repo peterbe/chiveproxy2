@@ -1,5 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
-import { wrapPicture } from "../wrapImageUrl";
+import { wrapCard, wrapPicture } from "../wrapImageUrl";
 import { CARD_CACHE_MAX_AGE } from "@/constants";
 
 import type { ServerCard } from "../types";
@@ -23,6 +23,11 @@ export function useCard(uri: string | number) {
         throw new Error("Failed to fetch cards");
       }
       const data = (await res.json()) as ServerCard;
+      if (data.img) {
+        // console.log("BEFORE", data);
+        wrapCard(data as { img: string });
+        // console.log("AFTER", data);
+      }
       for (const picture of data.pictures) {
         wrapPicture(picture);
       }

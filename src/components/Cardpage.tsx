@@ -13,6 +13,7 @@ import { useSendPageview } from "@/hooks/analytics";
 import { Card404, useCard } from "@/hooks/useCard";
 import { useDocumentTitle } from "@/hooks/useDocumentTitle";
 import { useImagePreloader } from "@/hooks/useImagePreloader";
+import { useOpenGraphData } from "@/hooks/useOpenGraphData";
 import { useRememberVisited } from "@/hooks/useRememberVisited";
 import { useTimedout } from "@/hooks/useTimedout";
 
@@ -24,6 +25,8 @@ export function Cardpage() {
   const id = params.id as string;
 
   const { data, isPending, isLoading, error, refetch } = useCard(uri);
+
+  useOpenGraphData({ title: data?.text, image: data?.img });
 
   const isTimedOut = useTimedout(1000);
 
