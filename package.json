@@ -11,11 +11,13 @@
     "fmt": "vp fmt",
     "fmt:check": "vp fmt --check",
     "preview": "vp preview",
-    "serve": "bun run src/serve.ts",
+    "serve": "bun run src/server.ts",
+    "serve:dev": "bun run --watch src/server.ts",
     "prepare": "husky",
     "test-server": "bun run src/test-server.ts"
   },
   "dependencies": {
+    "@hono/bun": "^1.0.2",
     "@picocss/pico": "^2.1.1",
     "@tanstack/query-async-storage-persister": "^5.108.8",
     "@tanstack/react-query": "^5.108.8",

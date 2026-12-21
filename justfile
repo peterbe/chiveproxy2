@@ -10,6 +10,9 @@ build:
 start: build
     bun run serve
 
+start-dev: build
+    bun run serve:dev
+
 start-for-testing:
     NODE_ENV=test bun run build
     NODE_ENV=test bun run preview -- --port 3000
