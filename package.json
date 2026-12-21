@@ -22,6 +22,7 @@
     "@tanstack/query-async-storage-persister": "^5.108.8",
     "@tanstack/react-query": "^5.108.8",
     "@tanstack/react-query-persist-client": "^5.108.8",
+    "cheerio": "^1.2.0",
     "downshift": "^9.5.0",
     "hono": "^5.0.3",
     "react": "^19.3.1",
