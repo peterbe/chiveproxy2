@@ -93,6 +93,9 @@ app.get("/:cardid{[0-9]+}", async (c) => {
     throw new Error("Failed to fetch cards");
   }
   const data = (await response.json()) as ServerCard;
+  if (data.img) {
+    wrapCard(data as ServerCard & { img: string });
+  }
   for (const picture of data.pictures) {
     wrapPicture(picture);
   }
@@ -112,6 +115,9 @@ app.get("/:cardid{[0-9]+}/:pictureId{[0-9]+}", async (c) => {
     throw new Error("Failed to fetch cards");
   }
   const data = (await response.json()) as ServerCard;
+  if (data.img) {
+    wrapCard(data as ServerCard & { img: string });
+  }
   for (const picture of data.pictures) {
     wrapPicture(picture);
   }
