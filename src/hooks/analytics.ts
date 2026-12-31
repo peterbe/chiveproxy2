@@ -78,12 +78,20 @@ export function useSendPageview(extra: object | null = null) {
   }, [pathname, extra]);
 }
 
-export function useSearchResults({ q, count }: { q: string | null; count: number | null }) {
+export function useSearchResults({
+  q,
+  count,
+  searchOn,
+}: {
+  q: string | null;
+  count: number | null;
+  searchOn: "cards" | "pictures";
+}) {
   useEffect(() => {
     if (q && count !== null) {
-      sendEvent(`${PREFIX}search`, { q, count });
+      sendEvent(`${PREFIX}search`, { q, count, searchOn });
     }
-  }, [q, count]);
+  }, [q, count, searchOn]);
 }
 
 export function useSendError(errorMessage: string) {

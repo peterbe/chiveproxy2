@@ -76,3 +76,11 @@ export function Listpictures({
     </div>
   );
 }
+
+export function NoPicturesFound() {
+  return (
+    <div className={styles.listPictures}>
+      <p>No pictures found.</p>
+    </div>
+  );
+}
