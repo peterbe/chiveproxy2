@@ -1,0 +1,11 @@
+/* The library sets `display: flex` on the wrapper with a single class, so
+   use a more specific selector to make sure this one wins. */
+div.inline {
+  display: inline-flex;
+  vertical-align: -0.125em;
+}
+
+/* The default stroke is too thin to be visible at text size. */
+.inline svg * {
+  stroke-width: 8;
+}
