@@ -1,4 +1,3 @@
-import { useState } from "react";
 import { useSearchParams } from "react-router";
 import { Listcards } from "./Listcards";
 import { Listpictures } from "./Listpictures";
@@ -13,11 +12,26 @@ import { useSearchPictures } from "@/hooks/useSearchPictures";
 import { useTimedout } from "@/hooks/useTimedout";
 
 export function Searchpage() {
-  const [searchOn, setSearchOn] = useState<"cards" | "pictures" | "both">("cards");
+  const [searchParams, setSearchParams] = useSearchParams();
 
-  const [searchParams] = useSearchParams();
+  const fromUrl = searchParams.get("s");
+  let searchOn: "cards" | "pictures" = "cards";
+  if (fromUrl === "pictures") {
+    searchOn = "pictures";
+  }
+
+  const setSearchOn = (value: "cards" | "pictures") => {
+    const sp = new URLSearchParams(searchParams);
+    if (value === "pictures") {
+      sp.set("s", value);
+    } else {
+      sp.delete("s");
+    }
+    setSearchParams(sp);
+  };
 
   const q = searchParams.get("q") || "";
+
   const cardSearch = useSearchCards(q);
   const pictureSearch = useSearchPictures(q);
   useDocumentTitle("Search Chive");
@@ -45,7 +59,7 @@ export function Searchpage() {
         />
         <label htmlFor="id_cards">
           Cards
-          {cardSearch.data && ` (${cardSearch.data.search.count})`}
+          {cardSearch.data?.search && ` (${cardSearch.data.search.count})`}
         </label>
         <input
           type="radio"
