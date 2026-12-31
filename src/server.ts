@@ -18,7 +18,13 @@ app.use(logger());
 app.use(etag());
 
 app.get("/api/cards/", async (c) => {
-  const response = await fetch(`${API_TARGET}/api/cards/`);
+  let url = `${API_TARGET}/api/cards/`;
+
+  const search = c.req.query("search");
+  if (search) {
+    url += `?${new URLSearchParams({ search })}`;
+  }
+  const response = await fetch(url);
   if (!response.ok) {
     throw new Error("Failed to fetch cards");
   }
@@ -36,6 +42,18 @@ app.get("/api/cards/:uri/", async (c) => {
     if (response.status === 404) {
       return c.text("Card not found", 404);
     }
+    throw new Error("Failed to fetch cards");
+  }
+  const data = (await response.json()) as ServerCard;
+  for (const picture of data.pictures) {
+    wrapPicture(picture);
+  }
+  return c.json(data);
+});
+
+app.get("/api/pictures/search", async (c) => {
+  const response = await fetch(`${API_TARGET}/api/pictures/search?query=${c.req.query("query")}`);
+  if (!response.ok) {
     throw new Error("Failed to fetch cards");
   }
   const data = (await response.json()) as ServerCard;
@@ -126,6 +144,19 @@ app.get("/:cardid{[0-9]+}/:pictureId{[0-9]+}", async (c) => {
   const image = picture ? picture.img : data.img;
   const description = picture?.transcript ? picture.transcript : undefined;
   return c.html(renderPage({ title, image, description }));
+});
+
+app.get("/search", async (c) => {
+  let title = "Search";
+  const searchOn = c.req.query("s");
+  if (searchOn === "pictures") {
+    title = "Search Pictures";
+  }
+  const searchQuery = c.req.query("q");
+  if (searchQuery) {
+    title += `: ${searchQuery}`;
+  }
+  return c.html(renderPage({ title }));
 });
 
 app.use("/*", serveStatic({ root: "./dist" }));
