@@ -54,31 +54,29 @@ export function Searchpage() {
     <div>
       {cardSearch.error && <ReloadAlert error={cardSearch.error} />}
       <Searchform />
-      <fieldset className={styles.typeSelection}>
-        {/* <legend>Search:</legend> */}
-        <input
-          type="radio"
-          id="id_cards"
-          name="search-on"
-          checked={searchOn === "cards"}
-          onChange={() => setSearchOn("cards")}
-        />
-        <label htmlFor="id_cards">
-          Cards
-          {cardSearch.data?.search && ` (${cardSearch.data.search.count})`}
-        </label>
-        <input
-          type="radio"
-          id="id_pictures"
-          name="search-on"
-          checked={searchOn === "pictures"}
-          onChange={() => setSearchOn("pictures")}
-        />
-        <label htmlFor="id_pictures">
-          Pictures
-          {pictureSearch.data && ` (${pictureSearch.data.metadata.count})`}
-        </label>
-      </fieldset>
+      <nav className={styles.typeSelection}>
+        <ul>
+          <li>
+            <button
+              className={searchOn !== "cards" ? "secondary" : undefined}
+              onClick={() => setSearchOn("cards")}
+            >
+              Cards
+              {cardSearch.data?.search && ` (${cardSearch.data.search.count})`}
+            </button>
+          </li>
+          <li>
+            <button
+              className={searchOn !== "pictures" ? "secondary" : undefined}
+              onClick={() => setSearchOn("pictures")}
+            >
+              Pictures
+              {pictureSearch.data && ` (${pictureSearch.data.metadata.count})`}
+            </button>
+          </li>
+        </ul>
+      </nav>
+
       {showLoading && <Loading />}
 
       {searchOn === "cards" && cardSearch.data && (
