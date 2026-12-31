@@ -26,6 +26,14 @@ export function Listcards({ cards, preloadCards = 0 }: { cards: Card[]; preloadC
   );
 }
 
+export function NoCardsFound() {
+  return (
+    <div className={styles.listCards}>
+      <p>No cards found.</p>
+    </div>
+  );
+}
+
 function ArticleCard({ card, preload, visited }: { card: Card; preload: boolean; visited?: Date }) {
   const { isIntersecting, ref } = useIntersectionObserver({
     threshold: 0.5,

@@ -1,6 +1,6 @@
 import { useSearchParams } from "react-router";
-import { Listcards } from "./Listcards";
-import { Listpictures } from "./Listpictures";
+import { Listcards, NoCardsFound } from "./Listcards";
+import { Listpictures, NoPicturesFound } from "./Listpictures";
 import { Loading } from "./Loading";
 import { ReloadAlert } from "./ReloadAlert";
 import { Searchform } from "./Searchform";
@@ -42,7 +42,13 @@ export function Searchpage() {
       (searchOn === "pictures" && pictureSearch.isPending)) &&
     !isTimedOut;
 
-  useSearchResults({ q: q || null, count: cardSearch.data?.search?.count || null });
+  let count: number | null = null;
+  if (searchOn === "cards") {
+    count = cardSearch.data?.search?.count ?? null;
+  } else if (searchOn === "pictures") {
+    count = pictureSearch.data?.metadata.count ?? null;
+  }
+  useSearchResults({ q: q || null, count, searchOn });
 
   return (
     <div>
@@ -70,16 +76,29 @@ export function Searchpage() {
         />
         <label htmlFor="id_pictures">
           Pictures
-          {pictureSearch.data && ` (${pictureSearch.data.pictures.length})`}
+          {pictureSearch.data && ` (${pictureSearch.data.metadata.count})`}
         </label>
       </fieldset>
       {showLoading && <Loading />}
 
-      {cardSearch.data && searchOn === "cards" && (
-        <Listcards cards={cardSearch.data.cards} preloadCards={1} />
+      {searchOn === "cards" && cardSearch.data && (
+        <>
+          {cardSearch.data.cards.length > 0 ? (
+            <Listcards cards={cardSearch.data.cards} preloadCards={1} />
+          ) : (
+            <NoCardsFound />
+          )}
+        </>
       )}
+
       {pictureSearch.data && searchOn === "pictures" && (
-        <Listpictures uri="" pictures={pictureSearch.data.pictures} />
+        <>
+          {pictureSearch.data.metadata.count > 0 ? (
+            <Listpictures uri="" pictures={pictureSearch.data.pictures} />
+          ) : (
+            <NoPicturesFound />
+          )}
+        </>
       )}
     </div>
   );
