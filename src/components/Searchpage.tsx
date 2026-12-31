@@ -2,6 +2,7 @@ import { useSearchParams } from "react-router";
 import { Listcards, NoCardsFound } from "./Listcards";
 import { Listpictures, NoPicturesFound } from "./Listpictures";
 import { Loading } from "./Loading";
+import { InlineLoadingSpinner } from "./LoadingSpinner";
 import { ReloadAlert } from "./ReloadAlert";
 import { Searchform } from "./Searchform";
 import styles from "./Searchpage.module.css";
@@ -62,6 +63,7 @@ export function Searchpage() {
               onClick={() => setSearchOn("cards")}
             >
               Cards
+              {cardSearch.isLoading && <LoadingCount />}
               {cardSearch.data?.search && ` (${cardSearch.data.search.count})`}
             </button>
           </li>
@@ -71,6 +73,7 @@ export function Searchpage() {
               onClick={() => setSearchOn("pictures")}
             >
               Pictures
+              {pictureSearch.isLoading && <LoadingCount />}
               {pictureSearch.data && ` (${pictureSearch.data.metadata.count})`}
             </button>
           </li>
@@ -99,5 +102,14 @@ export function Searchpage() {
         </>
       )}
     </div>
+  );
+}
+
+function LoadingCount() {
+  return (
+    <>
+      {" ("}
+      <InlineLoadingSpinner />)
+    </>
   );
 }
