@@ -150,7 +150,6 @@ app.get("/search", async (c) => {
   let title = "Search";
   const searchOn = c.req.query("s");
   if (searchOn === "pictures") {
-    // Handle pictures
     title = "Search Pictures";
   }
   const searchQuery = c.req.query("q");
